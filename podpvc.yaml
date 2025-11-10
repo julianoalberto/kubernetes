@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app-consuming-pvc
+  namespace: persistence
+spec:
+  containers:
+    - name: app-consuming-pvc
+      image: alpine:3.18.4
+      command: ["/bin/sh"]
+      args:
+        - -c
+        - while true; do sleep 60; done;
+      volumeMounts:
+        - name: db-pvc
+          mountPath: /mnt/data
+  volumes:
+    - name: db-pvc
+      persistentVolumeClaim:
+        claimName: db-pvc

@@ -1,0 +1,14 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: throw-dice-job
+spec:
+  completions: 1
+  template:
+    metadata:
+      name: throw-dice-job
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: throw-dice-job
+          image: kodekloud/throw-dice

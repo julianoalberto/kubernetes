@@ -1,0 +1,23 @@
+# initContainer
+# busybox
+# sleeps for 20 seconds
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: red
+  namespace: default
+spec:
+  initContainers:
+    - name: red-init-container
+      image: busybox
+      command:
+        - sleep
+        - "20"
+  containers:
+    - command:
+        - sh
+        - -c
+        - echo The app is running! && sleep 3600
+      image: busybox:1.28
+      name: red-container

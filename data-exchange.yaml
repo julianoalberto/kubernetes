@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: data-exchange
+  namespace: bigdata
+spec:
+  containers:
+    - name: main-app
+      image: busybox:1.36.1
+      command: ["/bin/sh"]
+      args:
+        - -c
+        - counter=1
+        - echo "hi"
+        - data_dir=/tmp
+        - sleep 30
+
+
+      #   # - while true; do sleep 1; echo ${data_dir}/${counter}-data.txt; ((counter++)); done
+  restartPolicy: Never
+  # volumes:
+  #   - name: data
+  #     emptyDir:

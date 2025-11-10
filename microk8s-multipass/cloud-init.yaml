@@ -1,0 +1,33 @@
+# multipass -v launch -n k8s 22.04 --disk 20G --memory 16G --cloud-init cloud-init.yaml
+
+chpasswd:
+  expire: false
+  users:
+  - name: <user_name>
+    password: <user_name>
+    type: text
+
+ssh_pwauth: true
+
+users:
+  - name: <user_name>
+    gecos: Personal user
+    groups: admin,docker,microk8s,users,wheel
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    lock_passwd: true
+    ssh_authorized_keys:
+    - ssh-rsa <~/.ssh/id_rsa.pub content goes here>
+
+
+runcmd:
+  - apt update -y
+  - apt install docker.io htop jq libcurl4 -y
+  # https://microk8s.io/docs/getting-started
+  - snap install microk8s --classic --channel=1.30
+  - mkdir mkdir -p /home/<user_name>/.kube
+  - chmod 0700 /home/<user_name>/.kube
+  - sudo chown <user_name>:<user_name> /home/<user_name>/.kube
+  - microk8s config > /home/<user_name>/.kube/config
+  - echo "alias kubectl=\"microk8s kubectl\"" >> /etc/bash.bashrc
+  - echo "alias k=\"microk8s kubectl\"" >> /etc/bash.bashrc

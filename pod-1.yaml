@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  labels:
+    service: nginx
+    intent: fail
+spec:
+  containers:
+    - name: redis
+      image: redis123
